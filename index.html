@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Expanded Program on Immunization (EPI) | CHN White Book | Comprehensive Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .nav-btn i.fa-lock, .nav-btn i.fa-unlock-alt { width: 1.5rem; display: inline-block; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { epi: { light: '#ccfbf1', DEFAULT: '#0d9488', dark: '#0f766e' } } } } }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile header -->
+    <div class="md:hidden bg-epi-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-syringe mr-2 text-epi-light"></i>EPI</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-epi-dark to-epi text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-syringe mr-2 text-epi-light"></i> Expanded Program on Immunization</h1>
+            <p class="text-sm text-slate-300 mt-1 font-medium">Philippine EPI · DOH · FIC · Cold Chain</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-epi-light text-epi-dark border-r-4 border-epi-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden"></i> Start / Overview</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-bullhorn w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> EPI Overview & Targets</button></li>
+                <li><button onclick="showSection('vaccines')" id="btn-vaccines" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-vial w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Vaccine-Preventable Diseases</button></li>
+                <li><button onclick="showSection('schedule')" id="btn-schedule" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-calendar-week w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Immunization Schedule</button></li>
+                <li><button onclick="showSection('coldchain')" id="btn-coldchain" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-temperature-low w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Cold Chain & Vaccine Handling</button></li>
+                <li><button onclick="showSection('administration')" id="btn-administration" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Vaccine Administration & Safety</button></li>
+                <li><button onclick="showSection('phn_role')" id="btn-phn_role" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> PHN Role in EPI</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Mnemonics & Recap</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-epi mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-epi"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-epi-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-syringe text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-epi-light mb-6 shadow-sm"><i class="fa-solid fa-shield-virus text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">DOH · Universal Child Immunization</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Expanded Program on Immunization<br>Philippines</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10"><p class="text-lg text-white font-medium">“Fully Immunized Child (FIC) by 1st birthday – protecting the next generation”</p></div>
+                        <button onclick="unlockFirstSection()" class="bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Begin Lecture <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: EPI Overview & Targets -->
+            <section id="overview" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-epi pb-3"><i class="fa-solid fa-bullhorn text-epi mr-4"></i> EPI Overview & National Targets</h2><div class="grid md:grid-cols-2 gap-6"><div><ul class="list-disc pl-5 space-y-2"><li><span class="reveal-text">EPI launched in 1976, accelerated in 1986 for Universal Child Immunization (UCI)</span></li><li><span class="reveal-text">Goal:</span> Reduce morbidity/mortality from 7 vaccine-preventable diseases.</li><li><span class="reveal-text">Fully Immunized Child (FIC):</span> receives BCG, 3 OPV, 3 DPT, 3 HepB, 1 measles before 1st birthday.</li><li>National target: <span class="reveal-text">≥95% FIC coverage nationwide</span> for herd immunity.</li><li>Polio eradication (Philippines certified polio‑free in 2000, but sustained efforts).</li><li>Measles elimination goal by 2020 (post‑2020 sustainment).</li><li>Maternal & Neonatal Tetanus elimination (certified 2017).</li></ul></div><div><div class="bg-epi-light p-4 rounded-xl"><p class="font-bold">Seven EPI target diseases:</p><ul class="list-disc pl-5"><li>Tuberculosis (BCG)</li><li>Diphtheria, Pertussis, Tetanus (DPT)</li><li>Poliomyelitis (OPV/IPV)</li><li>Measles</li><li>Hepatitis B</li></ul></div><div class="bg-amber-50 p-4 rounded-xl mt-3"><p><i class="fa-regular fa-clock"></i> <strong>Additional vaccines:</strong> Some areas include <span class="reveal-text">Japanese Encephalitis, HPV, Rotavirus, PCV</span> (integrated gradually).</p></div></div></div><button onclick="openQuiz('overview')" class="mt-8 w-full bg-epi text-white font-black py-4 rounded-xl">📜 Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 2: Vaccine-Preventable Diseases -->
+            <section id="vaccines" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-epi pb-3"><i class="fa-solid fa-vial text-epi mr-4"></i> Vaccine-Preventable Diseases (VPDs)</h2><div class="overflow-x-auto"><table class="w-full border-collapse border border-slate-200"><thead class="bg-epi-dark text-white"><tr><th class="p-2">Disease</th><th class="p-2">Vaccine</th><th class="p-2">Key features / high risk</th></tr></thead><tbody><tr class="border-b"><td class="p-2 font-medium">Tuberculosis (miliary/TB meningitis)</td><td class="p-2">BCG</td><td class="p-2 reveal-text">Severe in infants; BCG given at birth or earliest age</td></tr><tr class="bg-slate-50 border-b"><td class="p-2 font-medium">Diphtheria</td><td class="p-2">DPT (diphtheria toxoid)</td><td class="p-2 reveal-text">Pseudomembranous pharyngitis, myocarditis</td></tr><tr class="border-b"><td class="p-2 font-medium">Pertussis (whooping cough)</td><td class="p-2">DPT (pertussis component)</td><td class="p-2 reveal-text">Paroxysmal cough with inspiratory whoop; severe in infants</td></tr><tr class="bg-slate-50 border-b"><td class="p-2 font-medium">Tetanus (including neonatal)</td><td class="p-2">DPT, TT (for pregnant women)</td><td class="p-2 reveal-text">Risus sardonicus, lockjaw; neonatal tetanus from unhygienic cord care</td></tr><tr class="border-b"><td class="p-2 font-medium">Poliomyelitis</td><td class="p-2">OPV (oral) / IPV</td><td class="p-2 reveal-text">Acute flaccid paralysis; Philippines polio‑free but risk of importation</td></tr><tr class="bg-slate-50 border-b"><td class="p-2 font-medium">Measles</td><td class="p-2">Measles vaccine</td><td class="p-2 reveal-text">Koplik spots, maculopapular rash; complications: pneumonia, diarrhea, encephalitis</td></tr><tr class="border-b"><td class="p-2 font-medium">Hepatitis B</td><td class="p-2">HepB</td><td class="p-2 reveal-text">Chronic infection leads to cirrhosis, liver cancer; given within 24h of birth</td></tr></tbody></table></div><div class="bg-red-50 p-3 mt-4 rounded-lg"><p><i class="fa-regular fa-note-sticky"></i> <strong>Note:</strong> Maternal tetanus toxoid (TT) vaccination schedule: TT1 as early as possible in pregnancy, TT2 at least 4 weeks later, booster doses to complete 5 doses for lifetime protection.</p></div><button onclick="openQuiz('vaccines')" class="mt-8 w-full bg-epi text-white font-black py-4 rounded-xl">🦠 Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 3: Immunization Schedule -->
+            <section id="schedule" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-epi pb-3"><i class="fa-solid fa-calendar-week text-epi mr-4"></i> Routine Immunization Schedule (Infants & Pregnant Women)</h2><div class="overflow-x-auto"><table class="w-full border-collapse border border-slate-200"><thead class="bg-epi-dark text-white"><tr><th class="p-2">Age/Group</th><th class="p-2">Vaccine</th><th class="p-2">Dose / Route</th><th class="p-2">Remarks</th></tr></thead><tbody><tr class="border-b"><td class="p-2">At birth</td><td class="p-2">BCG, HepB (single antigen)</td><td class="p-2">ID (BCG), IM (HepB)</td><td class="p-2 reveal-text">HepB within 24h; BCG before leaving facility</td></tr><tr class="bg-slate-50 border-b"><td class="p-2">6 weeks</td><td class="p-2">DPT-HepB + OPV (pentavalent)</td><td class="p-2">IM, oral</td><td class="p-2 reveal-text">First dose of 3‑dose series</td></tr><tr class="border-b"><td class="p-2">10 weeks</td><td class="p-2">DPT-HepB + OPV</td><td class="p-2">IM, oral</td><td class="p-2">2nd dose</td></tr><tr class="bg-slate-50 border-b"><td class="p-2">14 weeks</td><td class="p-2">DPT-HepB + OPV</td><td class="p-2">IM, oral</td><td class="p-2">3rd dose</td></tr><tr class="border-b"><td class="p-2">9 months</td><td class="p-2">Measles vaccine</td><td class="p-2">SC</td><td class="p-2 reveal-text">Given even if other vaccines are given same day</td></tr><tr class="bg-slate-50"><td class="p-2">12-18 months</td><td class="p-2">MMR (measles, mumps, rubella)</td><td class="p-2">SC</td><td class="p-2">Replaces second measles dose (added later)</td></tr><tr class="border-b"><td class="p-2">Pregnant women</td><td class="p-2">Tetanus Toxoid (TT)</td><td class="p-2">IM</td><td class="p-2 reveal-text">TT2 at least 4 weeks after TT1, TT3/4/5 to complete 5 doses</td></tr></tbody></table></div><div class="bg-epi-light p-3 mt-4 rounded-lg"><p><strong>FIC criteria (classic EPI):</strong> 1 BCG + 3 OPV + 3 DPT + 3 HepB + 1 measles before 12 months.</p><p><strong>Every Wednesday is Immunization Day</strong> – adopted nationwide; barangay health stations immunize monthly/quarterly in remote areas.</p></div><button onclick="openQuiz('schedule')" class="mt-8 w-full bg-epi text-white font-black py-4 rounded-xl">📅 Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 4: Cold Chain & Vaccine Handling -->
+            <section id="coldchain" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-epi pb-3"><i class="fa-solid fa-temperature-low text-epi mr-4"></i> Cold Chain & Vaccine Management</h2><div class="grid md:grid-cols-2 gap-6"><div><ul class="list-disc pl-5 space-y-2"><li><span class="reveal-text">Cold chain equipment:</span> cold room, freezer, refrigerator, transport box, vaccine carrier, ice packs.</li><li><span class="reveal-text">Temperature requirements:</span> <br> - OPV, Measles: <strong>-15°C to -25°C</strong> (freezer)<br> - DPT, HepB, TT, BCG: <strong>+2°C to +8°C</strong> (refrigerator body)</li><li><span class="reveal-text">First Expiry First Out (FEFO)</span> – oldest vaccines used first.</li><li>Temperature monitoring: <span class="reveal-text">twice daily (morning & afternoon)</span>, plot on temperature chart.</li><li>Vaccine vial monitor (VVM) – indicates heat exposure; do not use if VVM reaches discard point.</li></ul></div><div><div class="bg-amber-50 p-4 rounded-xl"><p class="font-bold">Do's and Don'ts:</p><ul><li>✔️ Keep vaccines away from freezer walls.</li><li>✔️ Use conditioned ice packs (not frozen solid) for transport.</li><li>❌ Never store food/drinks in vaccine refrigerator.</li><li>❌ Never freeze DPT, TT, HepB, BCG diluent.</li></ul></div><div class="bg-red-50 p-4 rounded-xl mt-3"><p><i class="fa-solid fa-triangle-exclamation"></i> <strong>If cold chain is broken:</strong> do not use vaccine; report to supervisor; follow discarding protocol.</p></div></div></div><button onclick="openQuiz('coldchain')" class="mt-8 w-full bg-epi text-white font-black py-4 rounded-xl">❄️ Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 5: Vaccine Administration & Safety -->
+            <section id="administration" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-epi pb-3"><i class="fa-solid fa-hand-holding-medical text-epi mr-4"></i> Vaccine Administration & Injection Safety</h2><div class="grid md:grid-cols-2 gap-6"><div><p><strong>Routes and sites:</strong></p><ul class="list-disc pl-5"><li>BCG – <span class="reveal-text">intradermal, right deltoid</span> (0.05 mL for infants)</li><li>DPT, HepB, TT – <span class="reveal-text">intramuscular, vastus lateralis (thigh) for infants; deltoid for adults</span></li><li>OPV – <span class="reveal-text">oral, 2 drops</span></li><li>Measles – <span class="reveal-text">subcutaneous, outer upper arm</span></li></ul><p class="mt-3"><strong>Safe injection practices:</strong></p><ul><li>One syringe, one needle per child – no reuse</li><li>Use safety collector box for used syringes/needles</li><li>Dispose sharps in puncture‑proof container, then incinerate (where allowed) or bury in septic vault</li></ul></div><div><div class="bg-green-50 p-4 rounded-xl"><p><strong>Absolute contraindications:</strong></p><ul><li>Severe allergic reaction (anaphylaxis) to previous dose</li><li>DPT2/DPT3: convulsions or shock within 3 days of previous dose</li><li>Live vaccines (BCG, measles) in immunosuppressed (e.g., symptomatic HIV)</li></ul></div><div class="bg-slate-100 p-4 rounded-xl mt-3"><p><strong>False contraindications (should NOT withhold vaccine):</strong> mild fever, malnutrition, diarrhea, mild respiratory infection, previous mild local reaction.</p></div></div></div><button onclick="openQuiz('administration')" class="mt-8 w-full bg-epi text-white font-black py-4 rounded-xl">💉 Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 6: PHN Role in EPI -->
+            <section id="phn_role" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-epi pb-3"><i class="fa-solid fa-user-nurse text-epi mr-4"></i> Public Health Nurse Responsibilities in EPI</h2><ul class="list-disc pl-5 space-y-3"><li><strong>Masterlisting:</strong> identify all infants 0-12 months and pregnant women eligible for TT.</li><li><strong>Immunization sessions:</strong> administer vaccines correctly (dose, route, site), observe aseptic technique.</li><li><strong>Cold chain management:</strong> monitor storage temperatures, arrange vaccines using FEFO, use vaccine carriers correctly.</li><li><strong>Health education:</strong> explain benefits, side effects, and next schedule to parents; address vaccine hesitancy.</li><li><strong>Record keeping:</strong> maintain Target Client List (TCL), immunization card (GMC/PhilHealth child form), FHSIS reports.</li><li><strong>Surveillance:</strong> report cases of EPI target diseases (e.g., AFP for polio, measles, neonatal tetanus) using standard case definitions.</li><li><strong>Outreach:</strong> conduct “Reaching Every Barangay” (REB) strategy, mobile immunization for geographically isolated areas.</li><li><strong>Supervision:</strong> train and supervise midwives and BHWs on immunization protocols.</li></ul><div class="bg-epi-light p-3 mt-4 rounded-lg"><p><i class="fa-regular fa-clipboard"></i> <strong>Reporting:</strong> PHN submits monthly/quarterly FHSIS reports (e.g., Monthly Field Health Service Activity Report) and participates in national immunization campaigns (e.g., measles catch‑up, polio supplementary).</p></div><button onclick="openQuiz('phn_role')" class="mt-8 w-full bg-epi text-white font-black py-4 rounded-xl">🩺 Take Quiz to Unlock Mnemonics & Final Exam</button></div></section>
+
+            <!-- MNEMONICS SECTION -->
+            <section id="mnemonics" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-epi pb-3"><i class="fa-solid fa-brain text-epi mr-4"></i> Mnemonics – EPI Essentials</h2><div class="overflow-x-auto"><table class="w-full border-collapse border border-slate-200"><thead class="bg-epi-dark text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic / Key</th><th class="p-3">Meaning</th></tr></thead><tbody><tr class="border-b"><td class="p-2 font-semibold">7 EPI diseases (classic)</td><td class="text-epi font-black">TB, DPT, Polio, Measles, HepB</td><td class="reveal-text">Tuberculosis, Diphtheria, Pertussis, Tetanus, Poliomyelitis, Measles, Hepatitis B</td></tr><tr class="bg-slate-50 border-b"><td class="p-2 font-semibold">BCG site & route</td><td class="text-epi font-black">ID Right Deltoid</td><td class="reveal-text">Intradermal, right deltoid region</td></tr><tr class="border-b"><td class="p-2 font-semibold">DPT/HepB site</td><td class="text-epi font-black">IM Vastus Lateralis</td><td class="reveal-text">Intramuscular, upper outer thigh (infants)</td></tr><tr class="bg-slate-50 border-b"><td class="p-2 font-semibold">Measles vaccine age</td><td class="text-epi font-black">9 months</td><td class="reveal-text">First dose at 9 months; second dose MMR at 12-18 months</td></tr><tr class="border-b"><td class="p-2 font-semibold">Cold chain – heat sensitive</td><td class="text-epi font-black">OPV & Measles (freezer)</td><td class="reveal-text">-15°C to -25°C; others +2°C to +8°C</td></tr><tr class="bg-slate-50"><td class="p-2 font-semibold">FEFO</td><td class="text-epi font-black">First Expiry First Out</td><td class="reveal-text">Use vaccines with nearest expiry date first</td></tr><tr class="border-b"><td class="p-2 font-semibold">TT schedule for pregnant women</td><td class="text-epi font-black">TT1 (early), TT2 (≥4w), TT3 (≥6m later), TT4 (≥1y), TT5 (≥1y)</td><td class="reveal-text">Complete 5 doses for lifetime protection</td></tr></tbody></table></div><button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl text-lg shadow-md hover:bg-amber-400">🎓 Take Final 50-Item Exam</button></div></section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center"><i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i><h2 class="text-4xl font-black text-slate-800 mb-4">Comprehensive EPI Mastery Exam</h2><p class="text-lg text-slate-600 mb-8">50 items covering EPI diseases, schedules, cold chain, administration, and PHN responsibilities. 75% required to pass.</p><button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 text-xl">Start Final Exam</button></div></section>
+        </div>
+    </main>
+
+    <!-- QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4"><div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto"><button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button><h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2><p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p><div id="quiz-questions-container" class="space-y-4"></div><button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-epi text-white font-bold py-4 rounded-xl shadow-lg">Submit Answers</button><div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div></div></div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // QUIZ BANK (10 questions each)
+        const quizzes = {
+            overview: { title: "EPI Overview & Targets", next: "vaccines", questions: [
+                { q: "The Expanded Program on Immunization (EPI) in the Philippines started in what year?", options: ["1976", "1986", "1990", "2000"], ans: 0 },
+                { q: "What is the target coverage for Fully Immunized Child (FIC) in the Philippines?", options: ["≥95%", "80%", "90%", "100%"], ans: 0 },
+                { q: "How many EPI target diseases are included in the classic EPI schedule?", options: ["7", "5", "6", "8"], ans: 0 },
+                { q: "Which disease was eliminated in the Philippines in 2017 through EPI and maternal immunization?", options: ["Maternal & Neonatal Tetanus", "Polio", "Measles", "Hepatitis B"], ans: 0 },
+                { q: "The Philippines was certified polio‑free in what year?", options: ["2000", "1995", "2010", "2015"], ans: 0 },
+                { q: "A Fully Immunized Child (FIC) receives how many doses of DPT?", options: ["3", "1", "2", "4"], ans: 0 },
+                { q: "Which vaccine is given within 24 hours after birth?", options: ["Hepatitis B (single antigen)", "BCG", "OPV", "Measles"], ans: 0 },
+                { q: "Every Wednesday is designated as:", options: ["Immunization Day", "Family Planning Day", "Nutrition Day", "Deworming Day"], ans: 0 },
+                { q: "Which global initiative did EPI support to achieve high coverage?", options: ["Universal Child Immunization (UCI)", "Millennium Development Goals", "Sustainable Development Goals", "Global Vaccine Action Plan"], ans: 0 },
+                { q: "Measles elimination target in the Philippines was set for:", options: ["2020 (post‑2020 sustainment)", "2010", "2025", "2015"], ans: 0 }
+            ]},
+            vaccines: { title: "Vaccine-Preventable Diseases", next: "schedule", questions: [
+                { q: "Which disease is characterized by pseudomembranous pharyngitis and myocarditis?", options: ["Diphtheria", "Pertussis", "Tetanus", "Polio"], ans: 0 },
+                { q: "BCG vaccine protects primarily against severe forms of tuberculosis in children, such as:", options: ["TB meningitis and miliary TB", "Pulmonary TB", "Lymph node TB", "Renal TB"], ans: 0 },
+                { q: "Neonatal tetanus is caused by:", options: ["Unhygienic cord care", "Vaccine failure", "Breastfeeding", "Maternal malnutrition"], ans: 0 },
+                { q: "Which disease presents with paroxysmal cough and inspiratory whoop?", options: ["Pertussis", "Diphtheria", "Measles", "Hepatitis B"], ans: 0 },
+                { q: "The hallmark of poliomyelitis is:", options: ["Acute flaccid paralysis (AFP)", "Rash", "Jaundice", "High fever only"], ans: 0 },
+                { q: "Chronic infection with Hepatitis B can lead to:", options: ["Cirrhosis and liver cancer", "Heart disease", "Renal failure", "Blindness"], ans: 0 },
+                { q: "Koplik spots are pathognomonic for which disease?", options: ["Measles", "Chickenpox", "Rubella", "Scarlet fever"], ans: 0 },
+                { q: "Tetanus toxoid (TT) is given to pregnant women to protect:", options: ["Both mother and newborn from tetanus", "Only the mother", "Only the newborn from diphtheria", "Against polio"], ans: 0 },
+                { q: "Which EPI disease can cause permanent disability in the form of paralysis?", options: ["Polio", "Tetanus", "Diphtheria", "Hepatitis B"], ans: 0 },
+                { q: "Risus sardonicus (sardonic smile) is a classic sign of:", options: ["Tetanus", "Diphtheria", "Pertussis", "Measles"], ans: 0 }
+            ]},
+            schedule: { title: "Immunization Schedule", next: "coldchain", questions: [
+                { q: "At what age is the first dose of measles vaccine given in the Philippines?", options: ["9 months", "6 months", "12 months", "15 months"], ans: 0 },
+                { q: "How many doses of OPV are required for a Fully Immunized Child?", options: ["3", "2", "4", "5"], ans: 0 },
+                { q: "What is the minimum interval between DPT doses?", options: ["4 weeks", "2 weeks", "6 weeks", "8 weeks"], ans: 0 },
+                { q: "When is the Hepatitis B birth dose (monovalent) given?", options: ["Within 24 hours after birth", "At 6 weeks", "At 10 weeks", "At 9 months"], ans: 0 },
+                { q: "The pentavalent vaccine (DPT-HepB + Hib) is given at which ages?", options: ["6, 10, 14 weeks", "Birth, 6 weeks, 10 weeks", "6 weeks, 9 months", "9 months, 12 months"], ans: 0 },
+                { q: "How many doses of tetanus toxoid are needed for a pregnant woman to protect the baby from neonatal tetanus?", options: ["At least 2 doses (TT2) one month apart", "1 dose", "3 doses", "4 doses"], ans: 0 },
+                { q: "Complete protection for a woman against tetanus requires how many doses of TT in a lifetime?", options: ["5 doses", "3 doses", "4 doses", "2 doses"], ans: 0 },
+                { q: "Which vaccine is given intradermally?", options: ["BCG", "DPT", "HepB", "Measles"], ans: 0 },
+                { q: "The 2nd dose of measles is usually given as MMR at what age?", options: ["12-18 months", "9 months", "6 months", "24 months"], ans: 0 },
+                { q: "A child who misses a scheduled dose should:", options: ["Continue from where left off without restarting", "Restart the whole series", "Receive double dose", "Not receive any vaccine"], ans: 0 }
+            ]},
+            coldchain: { title: "Cold Chain & Vaccine Handling", next: "administration", questions: [
+                { q: "What is the recommended storage temperature for OPV and measles vaccine?", options: ["-15°C to -25°C (freezer)", "+2°C to +8°C", "-4°C to 0°C", "Room temperature"], ans: 0 },
+                { q: "DPT, HepB, and TT should be stored at:", options: ["+2°C to +8°C", "-15°C to -25°C", "Below 0°C", "At 25°C"], ans: 0 },
+                { q: "What does FEFO stand for in vaccine management?", options: ["First Expiry First Out", "First Enter First Out", "Freeze Expiry Freeze Out", "Fast Expiry Fast Out"], ans: 0 },
+                { q: "Temperature of vaccines should be monitored how often?", options: ["Twice daily (morning & afternoon)", "Once a week", "Once a month", "Every hour"], ans: 0 },
+                { q: "Which of the following should NOT be stored in a vaccine refrigerator?", options: ["Food and drinks", "Diluents", "Ice packs", "Vaccine carriers"], ans: 0 },
+                { q: "What is a Vaccine Vial Monitor (VVM)?", options: ["Indicator of heat exposure", "Expiry date label", "Lot number", "Manufacturer label"], ans: 0 },
+                { q: "If the cold chain is broken, the PHN should:", options: ["Do not use vaccine, report, and discard", "Use it immediately", "Freeze it again", "Give double dose"], ans: 0 },
+                { q: "Which piece of equipment is used to transport vaccines to remote areas?", options: ["Vaccine carrier with conditioned ice packs", "Cardboard box", "Plastic bag", "Ordinary cooler without ice"], ans: 0 },
+                { q: "Why should DPT and TT never be frozen?", options: ["Freezing damages the aluminum adjuvant causing loss of potency", "They become more potent", "They melt", "No effect"], ans: 0 },
+                { q: "The temperature monitoring chart is used to:", options: ["Plot daily temperatures to detect cold chain breaks", "Record patient names", "Track clinic attendance", "Monitor blood pressure"], ans: 0 }
+            ]},
+            administration: { title: "Vaccine Administration & Safety", next: "phn_role", questions: [
+                { q: "What is the route of administration for BCG vaccine?", options: ["Intradermal", "Intramuscular", "Subcutaneous", "Oral"], ans: 0 },
+                { q: "DPT vaccine is given by which route and site for infants?", options: ["Intramuscular, vastus lateralis (thigh)", "Subcutaneous, deltoid", "Intradermal, forearm", "Oral"], ans: 0 },
+                { q: "OPV is given as:", options: ["2 drops orally", "0.5 mL IM", "0.05 mL ID", "0.5 mL SC"], ans: 0 },
+                { q: "What is the absolute contraindication for DPT2/DPT3?", options: ["Convulsions or shock within 3 days of previous dose", "Mild fever", "Malnutrition", "Diarrhea"], ans: 0 },
+                { q: "Which vaccine is contraindicated in symptomatic HIV patients (live vaccine)?", options: ["BCG and measles", "HepB", "DPT", "TT"], ans: 0 },
+                { q: "One syringe, one needle per child is practiced to prevent:", options: ["Blood‑borne infections (HepB, HIV)", "Reaction to vaccine", "Expiry", "Cold chain break"], ans: 0 },
+                { q: "Used syringes and needles should be disposed of in:", options: ["Puncture‑proof safety box, then treat/incinerate", "Regular trash", "Open burning", "River"], ans: 0 },
+                { q: "Which of the following is a FALSE contraindication (should still immunize)?", options: ["Mild respiratory infection with low‑grade fever", "Anaphylaxis to previous dose", "Severe immunosuppression", "Encephalopathy within 7 days of DPT"], ans: 0 },
+                { q: "Measles vaccine is administered by which route?", options: ["Subcutaneous, outer upper arm", "Intramuscular, thigh", "Intradermal, deltoid", "Oral"], ans: 0 },
+                { q: "After reconstitution, measles vaccine should be protected from:", options: ["Sunlight (wrap in foil) and used within 4-6 hours", "Cold temperature", "Ice packs", "Shaking"], ans: 0 }
+            ]},
+            phn_role: { title: "PHN Role in EPI", next: "mnemonics", questions: [
+                { q: "The PHN ensures that all infants in the catchment area are listed for immunization through:", options: ["Masterlisting", "Random sampling", "School records", "Hospital admission only"], ans: 0 },
+                { q: "Which strategy is used to reach every barangay with immunization services?", options: ["Reaching Every Barangay (REB)", "Outreach only", "Hospital‑based", "Private clinic only"], ans: 0 },
+                { q: "The PHN uses which record to track eligible infants and immunization doses?", options: ["Target Client List (TCL)", "PhilHealth form", "Family folder", "School health card"], ans: 0 },
+                { q: "PHN responsibilities include all EXCEPT:", options: ["Prescribing chemotherapy", "Supervising midwives on cold chain", "Health education to parents", "Reporting AFP cases"], ans: 0 },
+                { q: "Which surveillance system does the PHN use to report acute flaccid paralysis (AFP)?", options: ["National Epidemic Sentinel Surveillance System (NESSS)", "FHSIS only", "PhilHealth database", "Civil registry"], ans: 0 },
+                { q: "During a measles outbreak, the PHN should:", options: ["Conduct catch‑up vaccination campaign and report cases", "Stop all immunization", "Isolate all children", "Only treat complications"], ans: 0 },
+                { q: "The PHN trains BHWs and midwives on:", options: ["Proper vaccine storage, administration, and waste management", "Surgery", "Pharmacy", "Radiology"], ans: 0 },
+                { q: "Community mobilization for EPI includes:", options: ["Informing parents about immunization schedule and benefits", "Distributing medicines", "Collecting fees", "Performing surgeries"], ans: 0 },
+                { q: "The PHN ensures that vaccines are arranged using:", options: ["First Expiry First Out (FEFO)", "Last Expiry First Out", "Alphabetical order", "Color coding"], ans: 0 },
+                { q: "When a child misses an immunization dose, the PHN should:", options: ["Give the missed dose as soon as possible without restarting the series", "Restart the entire series", "Double the dose", "Not give the vaccine"], ans: 0 }
+            ]}
+        };
+
+        // Build final quiz (50 items)
+        let finalQuestions = [];
+        for(let sec of ['overview','vaccines','schedule','coldchain','administration','phn_role']) {
+            finalQuestions = finalQuestions.concat(quizzes[sec].questions.slice(0,9));
+        }
+        while(finalQuestions.length < 50) finalQuestions.push(quizzes['overview'].questions[0]);
+        quizzes['final_quiz'] = { title: "Final 50-Item Exam: Expanded Program on Immunization (EPI)", next: null, questions: finalQuestions };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('overview')) { unlockedSections.push('overview'); updateSidebarUI(); } showSection('overview'); }
+        function showSection(id) { if(!unlockedSections.includes(id) && id !== 'home') { alert("Please pass the quiz at the bottom of the previous section to unlock."); return; } document.querySelectorAll('.content-section').forEach(el=>el.classList.add('hidden')); document.getElementById(id)?.classList.remove('hidden'); document.querySelectorAll('.nav-btn').forEach(btn=>{btn.classList.remove('bg-epi-light','text-epi-dark','border-r-4','border-epi-dark'); btn.classList.add('text-slate-600');}); let active=document.getElementById('btn-'+id); if(active){active.classList.remove('text-slate-600');active.classList.add('bg-epi-light','text-epi-dark','border-r-4','border-epi-dark');} if(window.innerWidth<768)document.getElementById('sidebar').classList.add('hidden'); document.querySelector('main').scrollTop=0; }
+        function updateSidebarUI(){['home','overview','vaccines','schedule','coldchain','administration','phn_role','mnemonics','final_quiz_sec'].forEach(sec=>{let btn=document.getElementById('btn-'+sec);if(!btn)return;let lock=btn.querySelector('.fa-lock'),icon=btn.querySelector('.nav-icon');if(unlockedSections.includes(sec)||sec==='home'){btn.classList.remove('locked-section');if(lock)lock.classList.add('hidden');if(icon)icon.classList.remove('hidden');}else{btn.classList.add('locked-section');if(lock)lock.classList.remove('hidden');if(icon)icon.classList.add('hidden');}});}
+        let currentQuiz = null;
+        function openQuiz(sectionId) { currentQuiz=sectionId; let qd=quizzes[sectionId]; document.getElementById('quiz-title').innerText=qd.title; let container=document.getElementById('quiz-questions-container'); container.innerHTML=''; qd.questions.forEach((q,idx)=>{let html=`<div class="bg-slate-50 p-4 rounded-xl mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2" data-qidx="${idx}">`; q.options.forEach((opt,oi)=>{html+=`<label class="flex items-center space-x-3 p-2 hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-epi"><span>${opt}</span></label>`;}); html+=`</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML+=html;}); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() { let qd=quizzes[currentQuiz]; let score=0; for(let i=0;i<qd.questions.length;i++){ let selected=document.querySelector(`input[name="q${i}"]:checked`); let correct=(selected&&parseInt(selected.value)===qd.questions[i].ans); if(correct) score++; let fbDiv=document.querySelector(`.feedback-${i}`); if(fbDiv){ let correctAns=qd.questions[i].options[qd.questions[i].ans]; if(correct){fbDiv.innerHTML='<span class="text-green-700">✔ Correct!</span>';fbDiv.parentElement?.classList.add('quiz-feedback-correct');}else{let selectedText=selected?qd.questions[i].options[parseInt(selected.value)]:"No answer";fbDiv.innerHTML=`<span class="text-red-700">✘ Incorrect. Correct: ${correctAns}</span>`;fbDiv.parentElement?.classList.add('quiz-feedback-wrong');}fbDiv.classList.remove('hidden');}} let percent=(score/qd.questions.length)*100; let btn=document.getElementById('quiz-submit-btn'); let resultDiv=document.getElementById('quiz-result-container'); btn.classList.add('hidden'); resultDiv.classList.remove('hidden'); if(percent>=75){ if(currentQuiz==='final_quiz'){ resultDiv.innerHTML=`<div class="text-amber-500 text-6xl text-center">🏆</div><h3 class="text-2xl font-black text-center">Excellent!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="text-center text-green-700">You mastered the Expanded Program on Immunization!</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close</button>`; return; } if(qd.next && !unlockedSections.includes(qd.next)){ unlockedSections.push(qd.next); if(qd.next==='mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); } resultDiv.innerHTML=`<div class="text-green-600 text-5xl text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`; } else { resultDiv.innerHTML=`<div class="text-red-500 text-5xl text-center">✗</div><h3 class="text-2xl font-black text-center">Failed (Need 75%)</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`; } }
+        function toggleRecallMode(){ let active=!document.body.classList.contains('recall-mode'); let toggle=document.getElementById('recall-toggle'),knob=document.getElementById('recall-knob'); if(active){document.body.classList.add('recall-mode');toggle.classList.add('bg-epi-dark');knob.classList.add('translate-x-6');}else{document.body.classList.remove('recall-mode');toggle.classList.remove('bg-epi-dark');knob.classList.remove('translate-x-6');} }
+        function toggleMobileMenu(){ let s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded',()=>{ updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el=>el.addEventListener('click',function(){if(document.body.classList.contains('recall-mode'))this.classList.toggle('revealed');})); });
+    </script>
+</body>
+</html>
